@@ -1,5 +1,5 @@
 *neopyter.txt*
-                                  For NVIM v0.13.0    Last change: 2026 May 20
+                             For NVIM v0.14.0    Last change: 2026 December 15
 
 ==============================================================================
 Table of Contents                                 *neopyter-table-of-contents*
@@ -106,7 +106,7 @@ NEOVIM PLUGIN                            *neopyter-installation-neovim-plugin*
         dependencies = {
           'AbaoFromCUG/websocket.nvim',  -- for mode='direct'
         },
-    
+
         ---@type neopyter.Option
         opts = {
             mode="direct",
@@ -150,7 +150,7 @@ Default configuration ~
                 align = "center",
             },
         },
-    
+
         ---@type neopyter.HighlightOption  # ref `:h neopyter.HighlightOption`
         highlight = {
             enable = true,
@@ -187,18 +187,18 @@ Suggest keymaps(`neopyter` don’t provide default keymap):
         -- same, recommend the former
         map("n", "<C-Enter>", "<cmd>Neopyter execute notebook:run-cell<cr>", "run selected")
         -- map("n", "<C-Enter>", "<cmd>Neopyter run current<cr>", "run selected")
-    
+
         -- same, recommend the former
         map("n", "<space>X", "<cmd>Neopyter execute notebook:run-all-above<cr>", "run all above cell")
         -- map("n", "<space>X", "<cmd>Neopyter run allAbove<cr>", "run all above cell")
-    
+
         -- same, recommend the former, but the latter is silent
         map("n", "<space>nt", "<cmd>Neopyter execute kernelmenu:restart<cr>", "restart kernel")
         -- map("n", "<space>nt", "<cmd>Neopyter kernel restart<cr>", "restart kernel")
-    
+
         map("n", "<S-Enter>", "<cmd>Neopyter execute notebook:run-cell-and-select-next<cr>", "run selected and select next")
         map("n", "<M-Enter>", "<cmd>Neopyter execute notebook:run-cell-and-insert-below<cr>", "run selected and insert below")
-    
+
         map("n", "<F5>", "<cmd>Neopyter execute notebook:restart-run-all<cr>", "restart kernel and run all")
     end
 <
@@ -279,14 +279,14 @@ API                                                       *neopyter-usage-api*
 `Neopyter` provides rich lua APIs, you could use below code as initialization:
 
 >lua
-    
+
     -- Reference to `:h neopyter-jupyterlab-api` for all api document
     local current_lab = require("neopyter.jupyter").jupyterlab
     current_lab:execute_command("notebook:export-to-format", {format="html"})
-    
+
     -- Reference to `:h neopyter-notebook-api` for all api document
     local current_notebook = require("neopyter.jupyter").notebook
-    
+
     current_notebook:run_selected_cell()
     current_notebook:run_all_above()
     current_notebook:run_all_below()
@@ -337,15 +337,15 @@ NVIM-CMP                                       *neopyter-integration-nvim-cmp*
 - `lspkind.nvim`
 
 >lua
-    
+
     local lspkind = require("lspkind")
     local cmp = require("cmp")
-    
+
     cmp.setup({
         sources = cmp.config.sources({
             -- default: all source, maybe some noice
             { name = "neopyter" },
-    
+
             -- { name = "neopyter", option={ source = { "CompletionProvider:kernel" } } },
         }),
         formatting = {
@@ -368,7 +368,7 @@ NVIM-CMP                                       *neopyter-integration-nvim-cmp*
             }),
         },
     )}
-    
+
         -- menu item highlight
     vim.api.nvim_set_hl(0, "CmpItemKindMagic", { bg = "NONE", fg = "#D4D434" })
     vim.api.nvim_set_hl(0, "CmpItemKindPath", { link = "CmpItemKindFolder" })

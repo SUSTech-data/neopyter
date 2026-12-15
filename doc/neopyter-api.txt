@@ -6,7 +6,7 @@ Neopyter provide a global `jupyterlab` represent remote `JupyterLab` instance,
 which provides some RPC-based API to control remote `JupyterLab` instance. You
 could obtain `neopyter.Notebook` instance to control notebook via `JupyterLab`
 
-Example: >lua
+Example: >
     require("neopyter.async").run(function()
         -- async context
         local lab = require("neopyter.jupyter")
@@ -63,7 +63,7 @@ JupyterLab:echo({msg})                                     *JupyterLab:echo()*
 JupyterLab:execute_cmd({cmd}, {args})               *JupyterLab:execute_cmd()*
     execute jupyter lab's commands                            *View documents*
 
-    Example: >lua
+    Example: >
         require("neopyter.jupyter").jupyterlab:execute_cmd("notebook:export-to-format", { format = "html" })
 <
 
@@ -277,7 +277,7 @@ Neopyter module: Treesitter                          *neopyter-treesitter-api*
 Neopyter don't depend on `nvim-treesitter`, this module provides some utility
 related to `treesitter`, such as capture and match.
 
-Example: >lua
+Example: >
     local ts = require("neopyter.treesitter")
     ts.get_buf_lang(0)
 <
@@ -341,12 +341,12 @@ load_query({query}, {lang}, {name})           *neopyter-treesitter-load_query*
 Neopyter module: Async                                    *neopyter-async-api*
 
 Neopyter's async module, which provides async functions and utilities for
-Neopyter. Which is built on top of native async support (`vim._async`) in
-Neovim, and provides a more convenient API for users to use async functions in
-Neopyter. The API of neopyter are mostly async, and must be called within an
-`async.run` context to guarantee the order of execution.
+Neopyter. Which is built on top of native async support in Neovim, and
+provides a more convenient API for users to use async functions in Neopyter.
+The API of neopyter are mostly async, and must be called within an `async.run`
+context to guarantee the order of execution.
 
-Example: Call API in async context >lua
+Example: Call API in async context >
     require("neopyter.async").run(function()
         -- async context, so which will call and return in order
         current_notebook:run_selected_cell()
